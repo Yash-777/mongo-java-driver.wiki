@@ -43,6 +43,32 @@ db « The database to authenticate to (only necessary if running with auth).
 
 [BSON](https://docs.mongodb.com/manual/reference/glossary/#term-bson): A serialization format used to store documents and make remote procedure calls in MongoDB. “BSON” is a portmanteau of the words “binary” and “JSON”. Think of BSON as a binary representation of JSON (JavaScript Object Notation) documents.
 
-**Mongo Files:** A convention for storing large files in a MongoDB database using GridFS. The GridFS is a specification for storing and retrieving files that exceed the BSON-document size limit of 16 MB. [Example](http://stackoverflow.com/a/33544285/5081877)
+![SQL_NoSQL](https://raw.githubusercontent.com/Yash-777/mongo-java-driver/master/WikiImages/SQL_NoSQL.png)
 
-[**GridFS**](https://docs.mongodb.com/manual/core/gridfs/) « GridFS is useful not only for storing files that exceed 16 MB but also for storing any files for which you want access without having to load the entire file into memory.
+Example to Insert Record:
+
+```java
+public static void insertBSONRecord(String key1, String value1) {
+	Mongo mongoClient = null;
+	try {
+		mongoClient = new MongoClient( mongoDBHost, mongoDBPort ); // Connect to MongoDB
+		DB db = mongoClient.getDB( mongoDBName ); // Get database
+		boolean auth = db.authenticate(mongoDBUserName, mongoDBPassword.toCharArray());
+		System.out.println("Mongo DB Authentication >>> "+auth);
+		if( auth) {
+			DBCollection table = db.getCollection( mongoDB_CollectionName );
+			BasicDBObject document = new BasicDBObject();
+			document.put(key1, value1 );
+			
+			table.insert(document);
+			String id = document.get("_id").toString();
+			System.out.println("Inserted ID : "+id);
+		}
+		mongoClient.close();
+	} catch (UnknownHostException e) {
+		e.printStackTrace();
+	} finally {
+		if( mongoClient != null ) mongoClient.close();
+	}
+}
+```
