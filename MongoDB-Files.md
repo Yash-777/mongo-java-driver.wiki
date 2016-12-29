@@ -105,11 +105,26 @@ mongoDB_BucketName : fs_Files_AND_Chunks_Collections
 
 * Files collection « A collection in which information about stored files is stored. There will be one files collection document per stored file. The name for this collection is the word ‘files’ prefixed by the bucket name. The default is ‘fs.files’.
 
+```javascript
+{
+  "_id" : <TFileId>,
+  "length" : <Int64>,
+  "chunkSize" : <Int32>,
+  "uploadDate" : <BSON datetime, ms since Unix epoch in UTC>,
+  "md5" : <hex string>,
+  "filename" : <string>,
+  "contentType" : <string>,
+  "aliases" : <string array>,
+  "metadata" : <Document>
+}
+```
+
 ![Files](https://raw.githubusercontent.com/Yash-777/mongo-java-driver/master/WikiImages/GRIDFS.png)
 
 INPUT FILE: IMediaWriterVedio7.mp4, Size on disk is 640kb
 
-#### Statistics of MongoDB
+Statistics of MongoDB
+-----
 
 QUERY for DB : db.stats()
 ```json
@@ -200,5 +215,49 @@ QUERY for Collection : db.printCollectionStats()
     "totalIndexSize" : 0,
     "indexSizes" : {},
     "ok" : 1.0000000000000000
+}
+```
+
+View Files:
+-----
+
+db.getCollection('fs_Files_AND_Chunks_Collections.files').find({})
+```javascript
+/* 1 */
+{
+    "_id" : "777",
+    "chunkSize" : NumberLong(262144),
+    "length" : NumberLong(653987),
+    "md5" : "8a2834f14d2e6f67d438f0f6157e1509",
+    "filename" : "First",
+    "contentType" : null,
+    "uploadDate" : ISODate("2016-12-29T11:29:09.695Z"),
+    "aliases" : null
+}
+```
+
+db.getCollection('fs_Files_AND_Chunks_Collections.chunks').find({})
+```javascript
+/* 1 */
+{
+    "_id" : ObjectId("5864f3852f7c37b07df406cf"),
+    "files_id" : "777",
+    "n" : 0,
+    "data" : { "$binary" : "AAAAHGZ0eXBpc...69Ig==", "$type" : "00" }
+}
+
+/* 2 */
+{
+    "_id" : ObjectId("5864f3852f7c37b07df406d0"),
+    "files_id" : "777",
+    "n" : 1,
+    "data" : { "$binary" : "Yf/Jyof/J9DSXd3iCKd...kGXCEylzw==", "$type" : "00" }
+}
+/* 3 */
+{
+    "_id" : ObjectId("5864f3852f7c37b07df406d1"),
+    "files_id" : "777",
+    "n" : 2,
+    "data" : { "$binary" : "clrfhyq0WmQcCD...jIuMTAw", "$type" : "00" }
 }
 ```
