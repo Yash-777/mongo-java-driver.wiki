@@ -63,6 +63,14 @@ public static void insertBSONRecord(String key1, String value1) {
 			table.insert(document);
 			String id = document.get("_id").toString();
 			System.out.println("Inserted ID : "+id);
+
+			BasicDBObject document = new BasicDBObject("_id",new ObjectId( id ));
+			
+			DBCursor cursor = table.find(document);
+			if ( cursor.hasNext() ){
+				DBObject next = cursor.next();
+				String Key1 = (String) next.get("key1");
+			}
 		}
 		mongoClient.close();
 	} catch (UnknownHostException e) {
