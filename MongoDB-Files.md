@@ -58,8 +58,12 @@ public class MongoDBFiles {
 				gridFsInputFile.setFilename(fileName); //Set a name on GridFS entry
 				gridFsInputFile.save(); //Save the file to MongoDB
 				System.out.println("Uploaded Successfully.");
+
+				GridFSDBFile outputImageFile = gridFs.findOne(fileName);
+				String downloadFileLocation = "E:\\IMediaWriterVedio"+fileName+".mp4";
+				outputImageFile.writeTo(new File( downloadFileLocation ));
+				System.out.println("Downloaded Successfully.");
 			}
-			//download( "E:\\IMediaWriterVedio"+fileName+".mp4", fileName);
 			mongoClient.close();
 		} catch (UnknownHostException e) {
 			e.printStackTrace();
