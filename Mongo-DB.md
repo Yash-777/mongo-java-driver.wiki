@@ -79,8 +79,4 @@ public static void insertBSONRecord(String key1, String value1) {
 }
 ```
 
-----
-
-#### [MongoDB CRUD Operations](https://docs.mongodb.com/manual/crud/)
-
-> Inserting a document into a collection (Create)
+---
