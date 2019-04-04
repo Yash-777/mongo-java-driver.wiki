@@ -1,5 +1,21 @@
 MySQL uses [`directories and files`](https://dev.mysql.com/doc/refman/5.7/en/cannot-find-table.html) to store databases and tables, database and table names are case sensitive if they are located on a file system that has case-sensitive file names.
 
+> mongod.exe --port 27017 --logpath /var/log/mongodb.log --dbpath D:\mongodb\data
+
+```
+echo Configurating. Waiting ... 
+cd "C:\Program Files (x86)\MySQL\MySQL Server 5.5\bin\" 
+mysqlinstanceconfig.exe -i -q ServiceName=MySQL RootPassword=mypassword ServerType=DEVELOPER DatabaseType=INODB Port=myport Charset=utf8 
+echo Done. 
+echo Creating access to user. Waiting ... 
+cd "C:\Program Files (x86)\MySQL\MySQL Server 5.5\bin\" 
+mysql.exe -uroot -pmypassword -e "GRANT ALL PRIVILEGES ON *.* TO 'appsadmin'@'%' IDENTIFIED BY 'YYYYYPASS';
+mysql -uroot -pmypassword --execute="FLUSH PRIVILEGES;"
+echo Done.
+
+C:\mongodb-win32-i386-2.6.5-rc4\bin\mongod --dbpath C:\UserFolder\WEBEXE\mongodb\db --logpath=C:\UserFolder\WEBEXE\mongodb\db\log.txt --install
+```
+
 ![](http://kosmiktechnologies.com/wp-content/uploads/2016/12/Joins-Tableau-custom-SQL-and-Alteryx.png)
 
 ```
